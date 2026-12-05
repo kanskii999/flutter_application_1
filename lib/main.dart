@@ -104,16 +104,18 @@ class MainApp extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           title: const Text(
-            'Профиль пользователя',
+            'Пользователь',
             style: TextStyle(color: Colors.white),
           ),
           leading: const Icon(Icons.account_circle, color: Colors.white),
           backgroundColor: const Color.fromARGB(255, 26, 71, 150),
           actions: const [
             Icon(Icons.search, color: Colors.white),
-            SizedBox(width: 16),
+            SizedBox(width: 10),
             Icon(Icons.more_vert, color: Colors.white),
-            SizedBox(width: 16),
+            SizedBox(width: 10),
+            Icon(Icons.settings, color: Colors.white),
+            SizedBox(width: 10),
           ],
           centerTitle: true,
           // elevation: 4.0,
@@ -167,18 +169,36 @@ class MainApp extends StatelessWidget {
               // child:
 
               // кнопка
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(220, 55),
-                  textStyle: const TextStyle(fontSize: 20),
-                  backgroundColor: Color.fromARGB(255, 26, 71, 150),
-                  foregroundColor: Colors.white,
-                ),
-                child: Text("Написать"),
-                // onPressed: null,
-                onPressed: () {
-                  print("Elevated Button Pressed");
-                },
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      print("Elevated Button Pressed");
+                    },
+                    child: Text("+Добавить в друзья"),
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(40, 55),
+                      textStyle: const TextStyle(fontSize: 17),
+                      backgroundColor: Color.fromARGB(255, 26, 71, 150),
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(width: 15),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(40, 55),
+                      textStyle: const TextStyle(fontSize: 17),
+                      backgroundColor: Color.fromARGB(255, 26, 71, 150),
+                      foregroundColor: Colors.white,
+                    ),
+                    child: Text("Написать"),
+                    // onPressed: null,
+                    onPressed: () {
+                      print("Elevated Button Pressed");
+                    },
+                  ),
+                ],
               ),
 
               // иконка кнопка
